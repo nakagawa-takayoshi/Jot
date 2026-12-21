@@ -1,0 +1,249 @@
+﻿<Window x:Class="Jot.App.Views.EditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="clr-namespace:Jot.App"
+        xmlns:resx="clr-namespace:Jot.App.Properties"
+        Title="{x:Static app:AppInfo.Name}"
+        Width="1280"
+        Height="800"
+        Icon="pack://application:,,,/app.ico"
+        MinWidth="640"
+        MinHeight="520"
+        FontFamily="{StaticResource UiFontFamily}"
+        KeyboardNavigation.ControlTabNavigation="None"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="SingleBorderWindow">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44"
+                      CornerRadius="0"
+                      GlassFrameThickness="0,0,0,1"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Window.InputBindings>
+        <KeyBinding Key="T"
+                    Command="{Binding AddDraftCommand}"
+                    Modifiers="Control" />
+        <KeyBinding Key="W"
+                    Command="{Binding CloseCurrentCommand}"
+                    Modifiers="Control" />
+        <KeyBinding Key="C"
+                    Command="{Binding CopyAllCommand}"
+                    Modifiers="Control+Shift" />
+    </Window.InputBindings>
+    <Border x:Name="RootBorder"
+            Background="{StaticResource ChromeBackgroundBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="32" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0"
+                  Background="{StaticResource ChromeBackgroundBrush}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel x:Name="AppTitlePanel"
+                            Grid.Column="0"
+                            Height="40"
+                            Margin="12,0,8,0"
+                            VerticalAlignment="Bottom"
+                            Orientation="Horizontal">
+                    <Border Width="18"
+                            Height="18"
+                            Background="{StaticResource AccentBrush}"
+                            CornerRadius="4">
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   Text="J" />
+                    </Border>
+                    <TextBlock Margin="8,0,0,0"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               Text="{x:Static app:AppInfo.Name}" />
+                </StackPanel>
+
+                <ScrollViewer x:Name="TabScrollViewer"
+                              Grid.Column="1"
+                              VerticalAlignment="Bottom"
+                              HorizontalScrollBarVisibility="Hidden"
+                              VerticalScrollBarVisibility="Disabled">
+                    <ListBox x:Name="TabListBox"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ItemContainerStyle="{StaticResource TabItemStyle}"
+                             ItemsSource="{Binding Drafts}"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectedItem="{Binding SelectedDraft, Mode=TwoWay}"
+                             SelectionChanged="TabListBox_SelectionChanged"
+                             WindowChrome.IsHitTestVisibleInChrome="True">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Margin="12,0,0,0"
+                                               VerticalAlignment="Center"
+                                               Text="{Binding Label}"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <Button Grid.Column="1"
+                                            Margin="0,0,8,0"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.Name="{x:Static resx:Resources.Close}"
+                                            Command="{Binding DataContext.CloseDraftCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource TabCloseButtonStyle}"
+                                            ToolTip="{x:Static resx:Resources.CloseToolTip}"
+                                            WindowChrome.IsHitTestVisibleInChrome="True">
+                                        <TextBlock FontFamily="{StaticResource IconFontFamily}"
+                                                   FontSize="10"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   Text="&#xE8BB;" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </ScrollViewer>
+
+                <Button x:Name="AddButton"
+                        Grid.Column="2"
+                        Margin="2,0,0,4"
+                        VerticalAlignment="Bottom"
+                        AutomationProperties.Name="{x:Static resx:Resources.NewDraft}"
+                        Command="{Binding AddDraftCommand}"
+                        Style="{StaticResource FlatIconButtonStyle}"
+                        ToolTip="{x:Static resx:Resources.NewDraftToolTip}"
+                        WindowChrome.IsHitTestVisibleInChrome="True">
+                    <TextBlock FontFamily="{StaticResource IconFontFamily}"
+                               FontSize="12"
+                               Text="&#xE710;" />
+                </Button>
+
+                <StackPanel Grid.Column="4"
+                            VerticalAlignment="Top"
+                            Orientation="Horizontal">
+                    <Button x:Name="MinimizeButton"
+                            AutomationProperties.Name="{x:Static resx:Resources.Minimize}"
+                            Click="MinimizeButton_Click"
+                            Content="&#xE921;"
+                            Style="{StaticResource CaptionButtonStyle}"
+                            WindowChrome.IsHitTestVisibleInChrome="True" />
+                    <Button x:Name="MaximizeButton"
+                            AutomationProperties.Name="{x:Static resx:Resources.Maximize}"
+                            Click="MaximizeButton_Click"
+                            Content="&#xE922;"
+                            Style="{StaticResource CaptionButtonStyle}"
+                            WindowChrome.IsHitTestVisibleInChrome="True" />
+                    <Button x:Name="CloseButton"
+                            AutomationProperties.Name="{x:Static resx:Resources.Close}"
+                            Click="CloseButton_Click"
+                            Content="&#xE8BB;"
+                            Style="{StaticResource CloseCaptionButtonStyle}"
+                            WindowChrome.IsHitTestVisibleInChrome="True" />
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Background="{StaticResource EditorBackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <TextBox x:Name="EditorTextBox"
+                             Padding="28,20,28,20"
+                             AcceptsReturn="True"
+                             AcceptsTab="True"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             FocusVisualStyle="{x:Null}"
+                             FontFamily="{StaticResource EditorFontFamily}"
+                             FontSize="15"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             HorizontalScrollBarVisibility="Disabled"
+                             SpellCheck.IsEnabled="False"
+                             Text="{Binding SelectedDraft.Text, UpdateSourceTrigger=PropertyChanged}"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" />
+                    <TextBlock Margin="30,20,30,0"
+                               FontFamily="{StaticResource EditorFontFamily}"
+                               FontSize="15"
+                               Foreground="{StaticResource PlaceholderBrush}"
+                               IsHitTestVisible="False"
+                               Text="{x:Static resx:Resources.Placeholder}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility"
+                                        Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedDraft.Text}"
+                                                 Value="">
+                                        <Setter Property="Visibility"
+                                                Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Background="{StaticResource StatusBackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0">
+                <Grid Margin="16,0,8,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                TextElement.FontSize="12"
+                                TextElement.Foreground="{StaticResource TextSecondaryBrush}">
+                        <TextBlock Margin="0,0,20,0"
+                                   Text="{Binding CharCount, StringFormat={x:Static resx:Resources.CharCountFormat}}" />
+                        <TextBlock Margin="0,0,20,0"
+                                   Text="{Binding LineCount, StringFormat={x:Static resx:Resources.LineCountFormat}}" />
+                        <TextBlock Margin="0,0,20,0"
+                                   Text="{Binding DraftCount, StringFormat={x:Static resx:Resources.DraftCountFormat}}" />
+                        <TextBlock Text="{x:Static resx:Resources.SaveNotice}"
+                                   ToolTip="{x:Static resx:Resources.SaveNoticeToolTip}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                        <Button Margin="0,0,2,0"
+                                Command="{Binding CopyAllCommand}"
+                                Content="{Binding CopyLabel}"
+                                Style="{StaticResource FlatTextButtonStyle}"
+                                ToolTip="{x:Static resx:Resources.CopyAllToolTip}" />
+                        <Button Command="{Binding ClearCommand}"
+                                Content="{x:Static resx:Resources.Clear}"
+                                Style="{StaticResource FlatTextButtonStyle}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

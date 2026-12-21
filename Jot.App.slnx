@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Jot.App.Tests/Jot.App.Tests.csproj" />
+  <Project Path="Jot.App/Jot.App.csproj" />
+</Solution>

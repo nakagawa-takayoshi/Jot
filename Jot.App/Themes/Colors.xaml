@@ -1,0 +1,23 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="AccentBrush" Color="#005FB8" />
+    <SolidColorBrush x:Key="ChromeBackgroundBrush" Color="#EBEBEB" />
+    <SolidColorBrush x:Key="EditorBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="StatusBackgroundBrush" Color="#F3F3F3" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#E5E5E5" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1B1B1B" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5C5C5C" />
+    <SolidColorBrush x:Key="TabInactiveTextBrush" Color="#4A4A4A" />
+    <SolidColorBrush x:Key="PlaceholderBrush" Color="#8A8A8A" />
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#A0A0A0" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#E0E0E0" />
+    <SolidColorBrush x:Key="PressedBrush" Color="#D0D0D0" />
+    <SolidColorBrush x:Key="CaptionHoverBrush" Color="#DADADA" />
+    <SolidColorBrush x:Key="CaptionPressedBrush" Color="#C8C8C8" />
+    <SolidColorBrush x:Key="CloseHoverBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="ClosePressedBrush" Color="#A52313" />
+
+    <FontFamily x:Key="UiFontFamily">Yu Gothic UI, Segoe UI, Meiryo UI</FontFamily>
+    <FontFamily x:Key="EditorFontFamily">BIZ UDGothic, Yu Gothic UI, Meiryo</FontFamily>
+    <FontFamily x:Key="IconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+</ResourceDictionary>
