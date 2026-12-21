@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="UntitledLabel" xml:space="preserve"><value>無題 {0}</value></data>
+  <data name="CopyAll" xml:space="preserve"><value>全文コピー</value></data>
+  <data name="Copied" xml:space="preserve"><value>コピーしました</value></data>
+  <data name="Clear" xml:space="preserve"><value>クリア</value></data>
+  <data name="CharCountFormat" xml:space="preserve"><value>{0} 文字</value></data>
+  <data name="LineCountFormat" xml:space="preserve"><value>{0} 行</value></data>
+  <data name="DraftCountFormat" xml:space="preserve"><value>下書き {0} 件</value></data>
+  <data name="SaveNotice" xml:space="preserve"><value>終了時に一時保存・次回復元</value></data>
+  <data name="SaveNoticeToolTip" xml:space="preserve"><value>アプリを閉じるときに一時保存し、次回起動時に復元します。タブを閉じるとその下書きは削除されます。</value></data>
+  <data name="Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="CloseToolTip" xml:space="preserve"><value>閉じる (Ctrl+W)</value></data>
+  <data name="NewDraft" xml:space="preserve"><value>新しい下書き</value></data>
+  <data name="NewDraftToolTip" xml:space="preserve"><value>新しい下書き (Ctrl+T)</value></data>
+  <data name="CopyAllToolTip" xml:space="preserve"><value>全文コピー (Ctrl+Shift+C)</value></data>
+  <data name="Placeholder" xml:space="preserve"><value>ここに書きはじめる…</value></data>
+  <data name="Minimize" xml:space="preserve"><value>最小化</value></data>
+  <data name="Maximize" xml:space="preserve"><value>最大化</value></data>
+  <data name="Restore" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>Jot はすでに起動しています。</value></data>
+</root>
