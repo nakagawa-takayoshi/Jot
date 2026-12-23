@@ -85,13 +85,14 @@
                              BorderThickness="0"
                              ItemContainerStyle="{StaticResource TabItemStyle}"
                              ItemsSource="{Binding Drafts}"
+                             ScrollViewer.CanContentScroll="False"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                              SelectedItem="{Binding SelectedDraft, Mode=TwoWay}"
                              SelectionChanged="TabListBox_SelectionChanged"
                              WindowChrome.IsHitTestVisibleInChrome="True">
                         <ListBox.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel />
+                                <StackPanel Orientation="Horizontal" />
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
                         <ListBox.ItemTemplate>
